@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Alpine Atlas Palettes</title>
+<style>
+:root { color-scheme: dark; --bg: #0E1116; --surface: #171B22; --ink: #ECEFF3; --muted: #A4ACB8; --line: #2C323C; --accent: #9DB8E8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 16px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+legend { float: left; font-weight: 600; margin-right: 8px; font-size: 14px; color: var(--muted); }
+label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+input { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
+main { padding: 16px; }
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.frames.stack { grid-template-columns: 1fr; }
+figure { margin: 0; min-width: 0; }
+figcaption { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+figcaption b { font-size: 15px; }
+figcaption span { color: var(--muted); font-size: 13px; }
+figcaption a { color: var(--accent); font-size: 13px; }
+.sw { display: flex; gap: 4px; margin: 0 0 6px; }
+.sw i { width: 22px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.vp { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }
+.vp iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alpine Atlas: three dark palettes</h1>
+  <div class="bar">
+    <fieldset><legend>View</legend>
+      <label><input type="radio" name="view" value="feat" checked> Desktop featured card</label>
+      <label><input type="radio" name="view" value="cards"> Desktop compact cards</label>
+      <label><input type="radio" name="view" value="trip"> Desktop multi-mountain</label>
+      <label><input type="radio" name="view" value="mobile"> Mobile featured + compact</label></fieldset>
+    <fieldset><legend>Layout</legend>
+      <label><input type="radio" name="lay" value="side" checked> Side by side</label>
+      <label><input type="radio" name="lay" value="stack"> Stacked (larger)</label></fieldset>
+  </div>
+  <p class="note">Same page, data, type and layout in every frame; only the palette changes. Desktop frames are 1440×900, mobile frames 390×844, each scaled to fit. Scroll inside a frame to see more.</p>
+</header>
+<main><div class="frames" id="frames"></div></main>
+<script>
+(function () {
+  const P = [
+    { id: "glacier", name: "A. Glacier Slate", desc: "muted blue-grey", sw: ["#101820", "#1A2934", "#243746", "#7FB8D6", "#EAF1F5"] },
+    { id: "atlantic", name: "B. Deep Atlantic", desc: "deep ocean navy", sw: ["#091B29", "#122A3B", "#1C3C51", "#82CDE4", "#EDF5F8"] },
+    { id: "indigo", name: "C. Midnight Indigo", desc: "midnight, slight indigo", sw: ["#101625", "#1B2440", "#29334F", "#94ACDD", "#EEF0FA"] },
+  ];
+  const val = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
+  function draw() {
+    const view = val("view"), lay = val("lay"), mobile = view === "mobile";
+    const w = mobile ? 390 : 1440, h = mobile ? 844 : 900, show = mobile ? "feat" : view;
+    const box = document.getElementById("frames");
+    box.className = "frames" + (lay === "stack" ? " stack" : "");
+    box.innerHTML = P.map((p) => `<figure><figcaption><span><b>${p.name}</b> · ${p.desc}</span><a href="alpine-atlas.html?palette=${p.id}" target="_blank" rel="noopener">Open full page</a></figcaption>
+      <div class="sw" aria-hidden="true">${p.sw.map((c) => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
+      <div class="vp" data-w="${w}" data-h="${h}"><iframe src="alpine-atlas.html?palette=${p.id}&show=${show}" title="${p.name}, ${w} pixels wide" width="${w}" height="${h}"></iframe></div></figure>`).join("");
+    fit();
+  }
+  function fit() {
+    for (const vp of document.querySelectorAll(".vp")) {
+      const w = +vp.dataset.w, h = +vp.dataset.h, f = vp.querySelector("iframe"), avail = vp.parentElement.clientWidth;
+      const s = Math.min(1, (w === 390 ? Math.min(avail, 390) : avail) / w);
+      f.style.transform = `scale(${s})`; vp.style.width = `${w * s}px`; vp.style.height = `${h * s}px`;
+    }
+  }
+  document.querySelectorAll("input").forEach((i) => i.addEventListener("change", draw));
+  addEventListener("resize", fit);
+  draw();
+})();
+</script>
+</body>
+</html>

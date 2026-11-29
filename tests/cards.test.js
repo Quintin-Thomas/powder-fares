@@ -45,11 +45,12 @@ test("every approved photo has a licensing record in docs/IMAGE_CREDITS.md", () 
   }
 });
 
-test("photo treatment: fixed height, fade to the card, theme-specific dark filter only", () => {
+// Powder Fares has one permanent dark theme (Alpine Atlas, Deep Atlantic): the photo filter applies always,
+// and nothing branches on the OS colour scheme.
+test("photo treatment: fixed height, fade to the card, dark-only filter", () => {
   const css = fs.readFileSync(path.join(site, "style.css"), "utf8");
   assert.match(css, /\.ft-media \{ height: \d+px;/, "reserved height");
   assert.match(css, /\.ft-media::after \{[^}]*linear-gradient\(180deg, transparent \d+%, var\(--card\) 100%\)/, "fade into card");
-  assert.match(css, /prefers-color-scheme: dark\) \{ :root:not\(\[data-theme="light"\]\) \.ft-media img \{ filter: brightness\(0?\.9\d*\)/, "dark-mode lift");
-  const light = css.replace(/@media \(prefers-color-scheme: dark\)[^\n]*\n?/g, "");
-  assert.doesNotMatch(light.match(/\.ft-media img \{[^}]*\}/)[0], /filter/, "no filter in light mode");
+  assert.match(css, /\.ft-media img \{[^}]*filter: brightness\(0?\.9\d*\)/, "photo filter tuned for the dark card");
+  assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ""), /prefers-color-scheme/, "no OS theme branch: dark-only");
 });

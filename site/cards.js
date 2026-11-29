@@ -43,11 +43,12 @@
         <td><a href="${esc(x.win.url)}" target="_blank" rel="noopener" aria-label="Check fares, ${x.o} to ${x.ap.code}, ${fmtDate(x.d)} to ${fmtDate(x.rt)} (opens in a new tab)">Check fares</a></td></tr>`).join("");
     const blockedNote = c.blocked.length
       ? `<p class="note">Not shown: ${c.blocked.length} other date option${c.blocked.length > 1 ? "s" : ""} that overlap ${esc(pass.name)} blackout dates (${[...new Set(c.blocked.map((x) => `${fmtDate(x.d)} → ${fmtDate(x.rt)}`))].slice(0, 4).join("; ")}${c.blocked.length > 4 ? "; …" : ""}).</p>` : "";
-    const more = (label) => `<details class="fc-more"><summary>${label}</summary>
+    // omitNow: the featured card shows "on the ground now" in its summary, so its details skip that line.
+    const more = (label, omitNow) => `<details class="fc-more"><summary>${label}</summary>
         <table><caption class="sr-only">Other date options for ${esc(r.name)}</caption>
           <thead><tr><th scope="col">Dates</th><th scope="col">Route</th><th scope="col" class="num">Flight${b.q.bag ? " + bag" : ""}</th><th scope="col" class="num">Snow</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead><tbody>${rows}</tbody></table>
         ${blockedNote}
-        <div class="fc-details">${now}${enso}
+        <div class="fc-details">${omitNow ? "" : now}${enso}
           ${lvlText ? `<p>Fare level compares today's cheapest fare for these exact dates with Google's daily lowest fares for the same dates over the past 60 days (all airlines).</p>` : ""}</div>
       </details>`;
     const stops = b.q.stops ? `${b.q.stops} stop${b.q.stops > 1 ? "s" : ""}` : "nonstop";
@@ -68,27 +69,32 @@
     const { esc, money } = h;
     const p = parts(c, pass, h);
     const photo = photoFor(p.r.id);
-    const media = photo
-      ? `<div class="ft-media"><img src="${esc(photo.src)}" alt="" width="${photo.width}" height="${photo.height}" decoding="async" fetchpriority="high" style="object-position:${esc(photo.position)}"></div>` : "";
+    // The photo leads the card; its credit sits on the photo (opaque chip), never over card text.
     const credit = photo
       ? `<a class="ft-credit" href="${esc(photo.source)}" target="_blank" rel="noopener">${esc(photo.credit)}<span class="sr-only"> (photo source, opens in a new tab)</span></a>` : "";
+    const media = photo
+      ? `<div class="ft-media"><img src="${esc(photo.src)}" alt="" width="${photo.width}" height="${photo.height}" decoding="async" fetchpriority="high" style="object-position:${esc(photo.position)}">${credit}</div>` : "";
     const snow = p.g
       ? `${h.gradeBadge(p.b.snow)} <span class="muted">${p.base}</span> ${p.tip}`
       : `<span class="muted">Not available yet</span>`;
+    const s = p.r.season;
+    const nowCell = s && s.depth_m != null && s.normal_m
+      ? `<div class="ft-cell"><dt>On the ground now</dt><dd class="ft-v">${Math.round(s.depth_m * 100)} cm<span class="ft-n">${h.fmtDate(s.date)} · usual ${Math.round(s.normal_m * 100)} cm</span></dd></div>` : "";
     return `<article class="card fc feature${photo ? " has-photo" : ""}" aria-labelledby="h-${p.id}" data-resort="${esc(p.r.id)}">
       ${media}
       <div class="ft-body">
         <div class="ft-main">
-          <p class="ft-eyebrow"><span>Top result · sorted by ${esc(h.sortLabel)}</span>${credit}</p>
+          <p class="ft-eyebrow">Top result · sorted by ${esc(h.sortLabel)}</p>
           <div class="ft-title"><h2 id="h-${p.id}">${esc(p.r.name)}</h2><span class="fc-region">${esc(p.r.region)}</span></div>
-          <p class="fc-pass">${esc(p.brand)}: ${esc(p.allowance)} ${p.verify}</p>
-          ${p.route}
-          <div class="ft-facts">
-            <div><span class="ft-k">Dates</span><span class="ft-v">${p.dates}</span></div>
-            <div><span class="ft-k">Historical snow this week</span><span class="ft-v ft-snow">${snow}</span></div>
-          </div>
+          <dl class="ft-summary">
+            <div class="ft-cell ft-cell-route"><dt>Route</dt><dd>${p.route}<span class="ft-n">${esc(p.b.q.name)} · ${p.stops}</span></dd></div>
+            <div class="ft-cell"><dt>Dates</dt><dd class="ft-v">${p.dates}</dd></div>
+            <div class="ft-cell"><dt>Historical snow this week</dt><dd class="ft-snow">${snow}</dd></div>
+            <div class="ft-cell"><dt>Pass access</dt><dd class="fc-pass">${esc(p.brand)}: ${esc(p.allowance)} ${p.verify}</dd></div>
+            ${nowCell}
+          </dl>
           ${p.fc}
-          ${p.more("More dates, blackout exclusions, and snow details")}
+          ${p.more("More dates, blackout exclusions, and snow details", !!nowCell)}
         </div>
         <div class="ft-price">
           <div class="fc-price-label">Estimated round-trip flight${p.b.q.bag ? " + board bag" : ""}</div>
@@ -114,9 +120,11 @@
           <p class="cp-sub">${esc(p.r.region)} · ${esc(p.brand)}: ${esc(p.allowance)} ${p.verify}</p></div>
         <div class="cp-price"><div class="price">${money(p.b.q.total)}</div><div class="cp-pl">Est. round-trip flight${p.b.q.bag ? " + board bag" : ""}</div></div>
       </div>
-      ${p.route}
-      <p class="cp-when">${p.dates}</p>
-      <p class="cp-snow">${snow}</p>
+      <div class="cp-facts">
+        ${p.route}
+        <p class="cp-when">${p.dates}</p>
+        <p class="cp-snow">${snow}</p>
+      </div>
       ${p.fc}
       <p class="cp-meta">${p.fare} · ${esc(p.b.q.name)}<br>${h.fareAgeShort(p.b.win.checked)} ${p.lvl}</p>
       <div class="cp-actions"><a class="fc-cta" href="${esc(p.b.win.url)}" target="_blank" rel="noopener" aria-label="Check fares on Google Flights, ${p.b.o} to ${p.b.ap.code}, ${p.dates} (opens in a new tab)">Check fares <span aria-hidden="true">↗</span></a>${p.more("More dates and details")}</div>
