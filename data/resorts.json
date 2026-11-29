@@ -1,5 +1,5 @@
 {
- "_note": "Scope: fly-to Ikon/Epic resorts in the US and Canada (drive-to SoCal resorts and overseas not included yet). Coordinates and mid-mountain elevations are approximate (for weather lookups). Access verified against ZRankings 2026-27 lists (Oct 10, 2026); entries in 'verify' still need checking against ikonpass.com/epicpass.com.",
+ "_note": "Scope: fly-to Ikon/Epic resorts in the US and Canada (drive-to SoCal resorts and overseas not included yet). Coordinates and mid-mountain elevations are approximate (for weather lookups). Access verified against ZRankings 2026-27 lists (Oct 10, 2026); Ikon Base and Epic Local access for the previously flagged resorts confirmed against ikonpass.com (Base Pass and destinations pages) and epicpass.com (Resorts of the Canadian Rockies page) on 2026-11-29; Crystal Mountain corrected to 5 days on Ikon Base. Add a 'verify' list again for any new entry not yet checked against the official sites.",
  "resorts": [
   {
    "id": "winter-park",
@@ -97,10 +97,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "snowmass",
@@ -517,11 +514,8 @@
    ],
    "access": {
     "ikon": "unlimited",
-    "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+    "ikon_base": 5
+   }
   },
   {
    "id": "snoqualmie",
@@ -610,10 +604,7 @@
    "access": {
     "ikon": 7,
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "sun-valley",
@@ -652,10 +643,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "taos",
@@ -677,10 +665,7 @@
    "access": {
     "ikon": 7,
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "alyeska",
@@ -698,10 +683,7 @@
    "access": {
     "ikon": 7,
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "cypress",
@@ -795,10 +777,7 @@
    "access": {
     "ikon": 7,
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "red-mountain",
@@ -838,10 +817,7 @@
    "access": {
     "ikon": 7,
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "fernie",
@@ -862,10 +838,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "kicking-horse",
@@ -882,10 +855,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "kimberley",
@@ -902,10 +872,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "sunshine",
@@ -976,10 +943,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "killington",
@@ -1023,10 +987,7 @@
    "access": {
     "ikon": "7 days combined with Killington",
     "ikon_base": 5
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "sugarbush",
@@ -1044,10 +1005,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "stratton",
@@ -1065,10 +1023,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "sugarloaf",
@@ -1144,10 +1099,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "le-massif",
@@ -1183,10 +1135,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "snowshoe",
@@ -1208,10 +1157,7 @@
    "access": {
     "ikon": "unlimited",
     "ikon_base": "unlimited"
-   },
-   "verify": [
-    "ikon_base"
-   ]
+   }
   },
   {
    "id": "camelback",
@@ -1514,10 +1460,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "mont-sainte-anne",
@@ -1534,10 +1477,7 @@
    ],
    "access": {
     "epic": "7 days combined RCR"
-   },
-   "verify": [
-    "epic_local"
-   ]
+   }
   },
   {
    "id": "seven-springs",
