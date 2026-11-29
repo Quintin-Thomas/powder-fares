@@ -35,9 +35,19 @@
     return null;
   }
 
+  // Oldest fare (hours) the quiz will use for a trip departing daysOut days from today. The scanner re-checks
+  // far-out trips less often (scan.py CONFIG["refresh"], copied into D.quiz.refresh by build.py), so a fare is
+  // stale only once it has missed its scheduled re-check by more than the slack. Never stricter than stale_hours.
+  function staleLimit(Q, daysOut) {
+    const floor = (Q && Q.stale_hours) || 96;
+    if (!Q || !Array.isArray(Q.refresh) || !Q.refresh.length) return floor;
+    const row = Q.refresh.find(([max]) => daysOut <= max) || Q.refresh[Q.refresh.length - 1];
+    return Math.max(floor, row[1] * 24 + (Q.stale_slack_hours != null ? Q.stale_slack_hours : 48));
+  }
+
   // ---- candidates: one per (resort, date window), cheapest origin/airport ----
   function candidates(D, prefs, opts, now) {
-    const staleH = (D.quiz && D.quiz.stale_hours) || 96;
+    const today = new Date(now).toISOString().slice(0, 10); // the scanner counts days out from its UTC date
     const owned = prefs.pass !== "decide" ? D.passes.find((p) => p.id === prefs.pass) : null;
     const anyRegion = !prefs.regions || !prefs.regions.length || prefs.regions.includes("any");
     const origins = D.origins.filter((o) => !opts.origin || opts.origin === "any" || o === opts.origin);
@@ -56,7 +66,7 @@
           const q = quote(D, win, opts);
           if (!q) continue;
           const age = win.checked ? (now - Date.parse(/Z$/.test(win.checked) ? win.checked : win.checked + "Z")) / 36e5 : Infinity;
-          if (age > staleH) { lim.stale++; continue; }
+          if (age > staleLimit(D.quiz, daysBetween(today, dep))) { lim.stale++; continue; }
           const skiDates = core.skiDates(wk);
           // An owned pass must actually cover this resort on these ski dates (blackouts are checked on ski days, not flight days).
           if (owned && onPass && !prefs.allowOffPass && skiDates.some((d) => !core.seasonCover(owned, r, d, {}))) { lim.blackout++; continue; }
@@ -207,5 +217,5 @@
     };
   }
 
-  return { THEMES, quote, candidates, evaluate, objective, search, generateSeasonPlans, daysBetween };
+  return { THEMES, quote, staleLimit, candidates, evaluate, objective, search, generateSeasonPlans, daysBetween };
 });
