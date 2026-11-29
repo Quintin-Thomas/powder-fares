@@ -13,9 +13,13 @@
   /* Semantics, always paired with words. No green: positive uses ice blue, caution amber. */
   --ui-positive: #b9e6f2; --ui-warning: #f1c083; --ui-negative: #ffaaaa; --ui-chip: #1b3e53;
   --ui-ski: #b9e6f2; --ui-road: #e2c58b;
-  /* Snow grades A–F: round chip, letter always shown and labelled historical */
-  --g-a-bg: #1d4a60; --g-a-fg: #d2f1fa; --g-b-bg: #1b3f53; --g-b-fg: #b9e6f2;
-  --g-c-bg: #26394a; --g-c-fg: #dfe8ee; --g-d-bg: #3b2f1e; --g-d-fg: #f1c083; --g-f-bg: #3f2426; --g-f-fg: #ffb6b6;
+  /* Snow grades A–F: one hue per letter, cool (best) to warm (worst). Round chip, letter always shown,
+     spoken label carries the meaning; colour only reinforces it. Letter on chip ≥ 6.6:1. */
+  --g-a-bg: #0f4a63; --g-a-fg: #9fe6ff; /* A sky cyan */
+  --g-b-bg: #134a40; --g-b-fg: #9fe8cf; /* B mint */
+  --g-c-bg: #4a4216; --g-c-fg: #f3e08a; /* C yellow */
+  --g-d-bg: #53311a; --g-d-fg: #ffb77a; /* D orange */
+  --g-f-bg: #5c2329; --g-f-fg: #ffa8ad; /* F coral red */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   --radius: 14px; --radius-control: 10px; --radius-chip: 6px;
   --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
