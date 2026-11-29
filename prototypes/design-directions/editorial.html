@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powder Fares · Alpine Editorial</title>
+<meta name="theme-color" content="#F5F1E8">
+<style>
+/* Alpine Editorial — a premium outdoor travel publication with a search engine inside.
+   Serif display for destinations only; sans for every number and control. */
+:root {
+  --bg: #F5F1E8; --surface: #FFFCF6; --ink: #1C211E; --muted: #555B56; --rule: #D6CEBC; --rule-strong: #1C211E;
+  --accent: #1D5940; --accent-ink: #FFFFFF; --accent-soft: #E6EEE8; --warn: #8A4510; --warn-soft: #F7E9DA;
+  --grade: #1D5940; --grade-bg: #E6EEE8; --focus: #1D5940; --photo-filter: none;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --surface: #191E1B; --ink: #ECE6DA; --muted: #B3ADA2; --rule: #343B36; --rule-strong: #ECE6DA;
+  --accent: #8FCDAA; --accent-ink: #0E1A13; --accent-soft: #1F2E27; --warn: #E8B27C; --warn-soft: #33261A;
+  --grade: #8FCDAA; --grade-bg: #1F2E27; --focus: #8FCDAA; --photo-filter: brightness(.86) saturate(.9);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #191E1B; --ink: #ECE6DA; --muted: #B3ADA2; --rule: #343B36; --rule-strong: #ECE6DA;
+  --accent: #8FCDAA; --accent-ink: #0E1A13; --accent-soft: #1F2E27; --warn: #E8B27C; --warn-soft: #33261A;
+  --grade: #8FCDAA; --grade-bg: #1F2E27; --focus: #8FCDAA; --photo-filter: brightness(.86) saturate(.9);
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.proto { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 5; }
+
+/* Masthead */
+.mast { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; padding: 28px 0 18px; border-bottom: 2px solid var(--rule-strong); }
+.mark { font: 600 34px/1 var(--serif); letter-spacing: -.01em; margin: 0; }
+.mark small { display: block; font: 400 15px/1.4 var(--sans); color: var(--muted); margin-top: 8px; letter-spacing: 0; }
+nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 12px 0; display: inline-block; border-bottom: 2px solid transparent; }
+nav a[aria-current="page"] { border-color: var(--accent); }
+.season-note { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.season-note strong { color: var(--ink); font-weight: 600; }
+
+/* Search: a dateline of labelled controls */
+.search { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.ctl { display: grid; gap: 4px; min-width: 0; }
+.ctl-l { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; font-variant-caps: all-small-caps; font-size: 15px; color: var(--muted); }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; min-height: 44px; padding: 8px 34px 8px 12px; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 16px top 19px, right 11px top 19px; background-size: 5px 5px; background-repeat: no-repeat; }
+.ctl-check { display: flex; align-items: center; gap: 10px; align-self: end; min-height: 44px; font-weight: 600; }
+.ctl-check input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+
+.lede { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0 8px; font-size: 15px; color: var(--muted); }
+.lede strong { color: var(--ink); }
+
+/* Section heads: a hairline, a small-caps kicker, a serif title */
+.sec { padding: 40px 0 8px; }
+.kicker { font: 600 15px/1.3 var(--sans); letter-spacing: .08em; font-variant-caps: all-small-caps; color: var(--accent); margin: 0 0 6px; }
+.sec-h { font: 600 30px/1.15 var(--serif); margin: 0 0 6px; text-wrap: balance; }
+.sec-sub { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+
+/* Featured destination */
+.feature { background: var(--surface); border: 1px solid var(--rule); margin-top: 18px; }
+.feature figure { margin: 0; }
+.feature img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover; filter: var(--photo-filter); }
+.feature figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 8px 28px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--rule); font-style: italic; }
+.feature figcaption a { color: var(--muted); }
+.ft { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; padding: 28px 28px 30px; }
+.ft-title { font: 600 clamp(40px, 5.2vw, 60px)/1.02 var(--serif); letter-spacing: -.015em; margin: 4px 0 10px; text-wrap: balance; }
+.stand { font-size: 18px; margin: 0 0 22px; }
+.stand .where { font-family: var(--serif); font-style: italic; }
+.route-line { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 10px; font-weight: 600; margin: 0 0 22px; }
+.route-line .rl { height: 0; border-top: 1px solid var(--rule-strong); position: relative; }
+.route-line .rl.road { border-top-style: dashed; }
+.route-line .rl span { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-weight: 400; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.route-line .end { font-family: var(--serif); font-weight: 600; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--rule); }
+.facts div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+.facts div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.facts dt { font-size: 15px; letter-spacing: .06em; font-variant-caps: all-small-caps; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts .note { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.grade { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--grade); color: var(--grade); background: var(--grade-bg); font: 700 15px/1 var(--sans); border-radius: 2px; margin-right: 6px; vertical-align: -6px; }
+details.more { margin-top: 18px; }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--muted); }
+td.r, th.r { text-align: right; }
+
+.price { border-left: 1px solid var(--rule); padding-left: 28px; display: flex; flex-direction: column; gap: 10px; }
+.price .lbl { font-size: 15px; color: var(--muted); }
+.price .amt { font: 700 52px/1 var(--sans); letter-spacing: -.02em; }
+.price .split { font-size: 15px; margin: 0; }
+.fresh { font-size: 14px; margin: 0; }
+.warn { color: var(--warn); font-weight: 600; }
+.chip { display: inline-block; font-size: 13.5px; padding: 1px 8px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink); }
+.cta { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; border-radius: 3px; text-align: center; }
+.cta:hover { text-decoration: underline; }
+.excl { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* Secondary results: a ruled index, not a card grid */
+.index { list-style: none; margin: 8px 0 0; padding: 0; border-top: 2px solid var(--rule-strong); }
+.index > li { display: grid; grid-template-columns: 34px minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, .9fr) 170px; gap: 18px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.index .rank { font: 400 17px/1.5 var(--serif); color: var(--muted); }
+.index h3 { font: 600 26px/1.15 var(--serif); margin: 0 0 4px; }
+.index .sub, .index .meta { font-size: 14.5px; color: var(--muted); margin: 0; }
+.index .when { font-weight: 600; margin: 0 0 2px; }
+.index .px { text-align: right; }
+.index .px .amt { font: 700 30px/1.05 var(--sans); }
+.index .px a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Multi-mountain: an itinerary feature */
+.trip { background: var(--surface); border: 1px solid var(--rule); padding: 28px; }
+.trip-head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; border-bottom: 1px solid var(--rule); padding-bottom: 22px; }
+.trip h3 { font: 600 40px/1.05 var(--serif); margin: 4px 0 8px; }
+.trip .deck { font: italic 19px/1.45 var(--serif); margin: 0; max-width: 56ch; }
+.trip .facts-inline { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.trip .tp .amt { font: 700 44px/1 var(--sans); }
+.trip-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; padding-top: 22px; }
+.days { list-style: none; margin: 0; padding: 0; }
+.days li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.days .d { font-weight: 600; font-variant-numeric: tabular-nums; }
+.act { display: block; }
+.act b { font-weight: 650; letter-spacing: .06em; font-variant-caps: all-small-caps; font-size: 16px; margin-right: 6px; }
+.act.ski b { color: var(--accent); }
+.side h4 { font: 600 15px/1.3 var(--sans); letter-spacing: .07em; font-variant-caps: all-small-caps; color: var(--muted); margin: 0 0 6px; font-size: 16px; }
+.side section + section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.side ul { margin: 8px 0 0; padding-left: 18px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; border-top: 2px solid var(--rule-strong); }
+.mode { padding: 18px 24px 18px 0; }
+.mode + .mode { padding: 18px 0 18px 24px; border-left: 1px solid var(--rule); }
+.mode h4 { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.mode .tag { font: 600 13px/1.4 var(--sans); padding: 1px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 2px; }
+.mode .amt { font: 700 32px/1.1 var(--sans); margin: 4px 0 8px; }
+.legs { list-style: none; margin: 0 0 10px; padding: 0; }
+.legs li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.legs .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.legs .meta { font-size: 14.5px; color: var(--muted); }
+.legs a { display: inline-flex; min-height: 40px; align-items: center; font-weight: 600; font-size: 15px; }
+.small { font-size: 14.5px; margin: 6px 0; }
+.trip-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); }
+.trip-foot p { margin: 4px 0; }
+
+/* Season plan preview */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.plan { background: var(--surface); border: 1px solid var(--rule); padding: 24px; }
+.plan h3 { font: 600 26px/1.15 var(--serif); margin: 2px 0 4px; }
+.plan .reason { color: var(--muted); margin: 0 0 14px; }
+.plan dl { display: grid; grid-template-columns: 1fr auto; margin: 0 0 14px; border-top: 1px solid var(--rule); }
+.plan dt, .plan dd { padding: 7px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.plan dd { text-align: right; font-weight: 600; }
+.plan dt.total, .plan dd.total { font-weight: 700; font-size: 18px; border-bottom: 2px solid var(--rule-strong); }
+.plan ol { margin: 0; padding-left: 20px; }
+.plan ol li { margin: 0 0 10px; }
+.plan ol .meta { font-size: 14.5px; color: var(--muted); display: block; }
+.notes { font-size: 14.5px; color: var(--muted); margin: 14px 0 0; padding-left: 18px; }
+footer { margin: 48px 0 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .ft, .trip-head, .trip-body { grid-template-columns: 1fr; }
+  .price { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .index > li { grid-template-columns: 26px minmax(0, 1fr) 140px; }
+  .index > li .c-when, .index > li .c-snow { grid-column: 2 / 3; }
+  .index > li .px { grid-column: 3; grid-row: 1 / span 3; }
+  .plans, .modes { grid-template-columns: 1fr; }
+  .mode + .mode { padding: 18px 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .mast { grid-template-columns: 1fr; padding-top: 20px; }
+  .mark { font-size: 30px; }
+  nav ul { gap: 22px; }
+  .search { gap: 12px; display: grid; grid-template-columns: 1fr 1fr; }
+  .search .ctl select { width: 100%; }
+  .feature figcaption { padding: 8px 16px; flex-direction: column; gap: 2px; }
+  .ft { padding: 20px 16px 22px; gap: 20px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div + div { padding-left: 0; border-left: 0; }
+  .route-line { grid-template-columns: auto 1fr auto 1fr; }
+  .route-line .end { grid-column: 1 / -1; }
+  .index > li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+  .index .rank { display: none; }
+  .index > li > div:nth-child(2) { grid-column: 1 / -1; }
+  .index > li .c-when, .index > li .c-snow { grid-column: 1 / 2; }
+  .index > li .px { grid-column: 2; grid-row: 2 / span 2; }
+  .trip, .plan { padding: 18px 16px; }
+  .trip h3 { font-size: 32px; }
+  .days li { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+  .sec-h { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<div class="wrap">
+  <p class="proto">Design prototype: Alpine Editorial. Frozen data from <span id="gen"></span>. Controls are not wired.</p>
+  <header class="mast">
+    <h1 class="mark">Powder Fares<small>Flights, ski passes, and snow conditions—compared in one place.</small></h1>
+    <nav aria-label="Main"><ul><li><a href="#main" aria-current="page">Find trips</a></li><li><a href="#season">Plan my season</a></li></ul></nav>
+  </header>
+  <p class="season-note"><strong>This winter: <span id="enso"></span>.</strong> Snow ratings account for it.</p>
+  <form class="search" aria-label="Search filters" onsubmit="return false" id="controls"></form>
+  <div class="lede"><p id="summary" style="margin:0"></p><p id="scope" style="margin:0"></p></div>
+  <main id="main"></main>
+  <footer><p>Estimates, not quotes. Fares are read from Google Flights searches (round trip or one-way legs, 1 adult, economy) and can change at any time. The historical snow rating (A–F) compares typical conditions for that week across all mountains; it is not a forecast.</p></footer>
+</div>
+<script src="data/content.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const D = window.PFProto, { esc, money, stopsText, levelText, hm, controls } = window.PFP;
+  document.getElementById("gen").textContent = D.generated;
+  document.getElementById("enso").textContent = D.enso;
+  document.getElementById("controls").innerHTML = controls(D.filters);
+  document.getElementById("summary").innerHTML = `<strong>${esc(D.summary)}</strong>`;
+  document.getElementById("scope").textContent = D.scope;
+  const grade = (l, w) => `<span class="grade" aria-hidden="true">${l}</span><span class="sr-only">Historical snow grade ${l}${w ? ", " + w : ""}</span>${w ? `<span aria-hidden="true">${w}</span>` : ""}`;
+  const fresh = (c) => `${c.fareStale ? `<span class="warn">${esc(c.fareAge)} · may be out of date</span>` : esc(c.fareAge)} · <span class="chip">${levelText[c.level]}</span>`;
+
+  const f = D.cards[0], p = D.photo[f.id];
+  const featured = `<section class="sec" aria-labelledby="top-h">
+    <p class="kicker">Top result · sorted by best value</p>
+    <h2 class="sec-h" id="top-h">The top result for your search</h2>
+    <article class="feature" aria-labelledby="h-${f.id}">
+      ${p ? `<figure><img src="${p.src}" alt="" width="${p.width}" height="${p.height}" fetchpriority="high" style="object-position:${p.position}">
+        <figcaption><span>${esc(f.name)}, ${esc(f.regionName)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)}<span class="sr-only"> (photo source, opens in a new tab)</span></a></figcaption></figure>` : ""}
+      <div class="ft">
+        <div>
+          <h3 class="ft-title" id="h-${f.id}">${esc(f.name)}</h3>
+          <p class="stand"><span class="where">${esc(f.range)}, ${esc(f.regionName)}</span> · Ikon: ${esc(f.access)}</p>
+          <div class="route-line" role="img" aria-label="Fly ${f.origin} to ${f.airport} (${stopsText(f.stops)}), then drive about ${f.drive} minutes to ${esc(f.name)}">
+            <span>${f.origin}</span><span class="rl" aria-hidden="true"><span>${stopsText(f.stops)}</span></span><span>${f.airport}</span><span class="rl road" aria-hidden="true"><span>${hm(f.drive)} drive</span></span><span class="end">${esc(f.name)}</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Dates</dt><dd class="num">${esc(f.dates)}</dd></div>
+            <div><dt>Historical snow this week</dt><dd>${grade(f.snow.letter, f.snow.word)}<span class="note">usual base ${f.snow.base} cm · not a forecast</span></dd></div>
+            <div><dt>On the ground now</dt><dd class="num">${f.now.cm} cm<span class="note">${esc(f.now.date)} observation · usual ${f.now.normal} cm</span></dd></div>
+          </dl>
+          <details class="more"><summary>More dates and how snow is rated</summary>
+            <table><caption class="sr-only">Other date options for ${esc(f.name)}</caption><thead><tr><th scope="col">Dates</th><th scope="col">Route</th><th scope="col" class="r">Flight + bag</th><th scope="col" class="r">Snow</th></tr></thead>
+            <tbody>${f.more.map((m) => `<tr><td>${m[0]}</td><td>${m[1]}</td><td class="r num">${money(m[2])}</td><td class="r">${m[3]}</td></tr>`).join("")}</tbody></table>
+            <p class="small">Historical, not a forecast: how this week usually looks at this mountain, from 10 past winters, ranked against every mountain and week we track. Adjusted for this winter's ${esc(D.enso)}.</p>
+          </details>
+        </div>
+        <div class="price">
+          <span class="lbl">Estimated round-trip flight + board bag</span>
+          <span class="amt num">${money(f.total)}</span>
+          <p class="split num">${money(f.fare)} base fare + ${money(f.bag)} board bag (both ways) · ${esc(f.airline)} · ${stopsText(f.stops)}</p>
+          <p class="fresh">${fresh(f)}</p>
+          <a class="cta" href="${esc(f.url)}" target="_blank" rel="noopener">Check fares for these dates on Google Flights<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span aria-hidden="true">↗</span></a>
+          <p class="excl">Not included: lift tickets, lodging, ground transport.</p>
+        </div>
+      </div>
+    </article>
+  </section>`;
+
+  const rows = D.cards.slice(1).map((c, i) => `<li>
+      <span class="rank num" aria-hidden="true">${String(i + 2).padStart(2, "0")}</span>
+      <div><h3 id="h-${c.id}">${esc(c.name)}</h3><p class="sub">${esc(c.range)}, ${esc(c.regionName)} · Ikon: ${esc(c.access)}</p></div>
+      <div class="c-when"><p class="when num">${esc(c.dates)}</p><p class="meta">${c.origin} → ${c.airport} ${stopsText(c.stops)} · ${hm(c.drive)} drive · ${esc(c.airline)}</p><p class="meta">${fresh(c)}</p></div>
+      <div class="c-snow"><p class="when">${grade(c.snow.letter, "")}<span class="meta"> historical snow</span></p><p class="meta">usual base ${c.snow.base} cm</p></div>
+      <div class="px"><div class="amt num">${money(c.total)}</div><p class="meta">flight + board bag</p><a href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="Check fares on Google Flights, ${c.origin} to ${c.airport}, ${esc(c.dates)} (opens in a new tab)">Check fares&nbsp;<span aria-hidden="true">↗</span></a></div>
+    </li>`).join("");
+  const secondary = `<section class="sec" aria-labelledby="more-h"><p class="kicker">Also worth a look</p><h2 class="sec-h" id="more-h">More mountains, in the same order</h2>
+    <ol class="index" aria-label="More results">${rows}</ol></section>`;
+
+  const M = D.multi;
+  const days = M.days.map((d) => `<li><span class="d">${esc(d.date)}</span><span>${d.acts.map(([k, t]) => {
+    const [verb, ...rest] = t.split(" "); return `<span class="act ${k}"><b>${verb}</b>${esc(rest.join(" "))}</span>`; }).join("")}</span></li>`).join("");
+  const modes = M.modes.map((m) => `<section class="mode" aria-label="${esc(m.name)}">
+      <h4>${esc(m.name)}${m.tag ? `<span class="tag">${esc(m.tag)}</span>` : ""}</h4>
+      <div class="lbl small">Estimated flights + board bag</div><div class="amt num">${money(m.total)}</div>
+      <ul class="legs">${m.legs.map((l) => `<li><div class="row"><span>${esc(l.route)}</span><span class="num">${money(l.total)}</span></div><div class="meta num">${esc(l.meta)}</div>
+        <a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Check flights ${esc(l.route.replace(/[→⇄]/g, "to"))} for these dates (opens in a new tab)">Check flights for these dates&nbsp;<span aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+      <p class="small">${esc(m.drive)}</p><p class="small warn">${esc(m.caution)}</p>${m.notes.map((n) => `<p class="small warn">⚠ ${esc(n)}</p>`).join("")}
+    </section>`).join("");
+  const multi = `<section class="sec" aria-labelledby="multi-h"><p class="kicker">Multi-mountain trips</p><h2 class="sec-h" id="multi-h">One trip, two mountains</h2>
+    <p class="sec-sub">${esc(D.multiSummary)}</p>
+    <article class="trip" aria-labelledby="h-trip">
+      <div class="trip-head"><div><p class="kicker">${esc(M.cluster)} · ${esc(M.region)}</p><h3 id="h-trip">${esc(M.title)}</h3>
+        <p class="deck">${esc(M.cmp)}</p><p class="facts-inline num">${M.nights} nights · ${esc(M.dates)} · ${M.onPass} resorts on your pass</p></div>
+        <div class="tp"><div class="lbl small">${esc(M.priceLabel)}</div><div class="amt num">${money(M.price)}</div><p class="small">${esc(M.modeFrom)}</p></div></div>
+      <div class="trip-body"><section aria-labelledby="days-h"><h4 class="sr-only" id="days-h">Your days</h4><ol class="days">${days}</ol><p class="small" style="color:var(--muted)">${esc(M.provisional)}</p></section>
+        <div class="side"><section><h4>Pass coverage</h4><p class="small">${esc(M.passLine)}</p><ul class="small">${M.stops.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>
+          <section><h4>Historical snow on your ski days</h4><p class="small">${grade(M.snow.letter, M.snow.word)}</p><p class="small">${M.snow.per.map(([n, l]) => `${esc(n)} ${l}`).join(" · ")}</p><p class="small" style="color:var(--muted)">${esc(M.snow.meta)}</p></section></div></div>
+      <div class="modes">${modes}</div>
+      <div class="trip-foot">${M.excl.map((e) => `<p>${esc(e)}</p>`).join("")}<p>Drive times: ${esc(D.driveSource)}.</p><p>${M.moreDates} more date options for this trip.</p></div>
+    </article></section>`;
+
+  const Q = D.quiz;
+  const plans = Q.plans.map((pl) => `<article class="plan" aria-labelledby="pl-${pl.label.replace(/\W/g, "")}">
+      <p class="kicker">${pl.bestMatch ? "Best match for your answers" : "Another way to ski it"}</p>
+      <h3 id="pl-${pl.label.replace(/\W/g, "")}">${esc(pl.label)}</h3><p class="reason">${esc(pl.reason)}</p>
+      <dl class="num"><dt>Flights + bags</dt><dd>${money(pl.flights)}</dd><dt>${esc(pl.lift.label)}${pl.lift.savings ? ` (saves ${money(pl.lift.savings)} vs day tickets)` : ""}</dt><dd>${money(pl.lift.cost)}</dd>
+        <dt class="total">Estimated total</dt><dd class="total">${money(pl.total)}</dd></dl>
+      <p class="small">${pl.skiDays} ski days · historical snow ${grade(pl.snow, "")}</p>
+      <ol>${pl.trips.map((t) => `<li><strong>${esc(t.name)}</strong>, ${esc(t.region)}<span class="meta num">${esc(t.dates)} · ${t.route} · ${money(t.fare)} · ${esc(t.age)}</span><span class="meta">Ski ${esc(t.ski)} · snow ${t.snow}</span></li>`).join("")}</ol>
+    </article>`).join("");
+  const season = `<section class="sec" id="season" aria-labelledby="season-h"><p class="kicker">Plan my season · preview</p><h2 class="sec-h" id="season-h">Your season, two ways</h2>
+    <p class="sec-sub">Answers: ${esc(Q.answers)}. ${esc(Q.assumptions)}</p><div class="plans">${plans}</div>
+    <ul class="notes">${Q.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
+
+  document.getElementById("main").innerHTML = featured + secondary + multi + season;
+})();
+</script>
+</body>
+</html>
