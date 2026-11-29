@@ -27,23 +27,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Check out the branch as it is when this job starts, not the commit that queued it. A run that
+      # waited behind another then builds on the data that run saved, so its own save can't conflict.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      # Pushes only rebuild and republish the site from saved data: no snow refresh, no scan, no save.
       - name: Snow (climate once, then season + 16-day forecast)
+        if: github.event_name != 'push'
         run: python snow.py
         continue-on-error: true
         timeout-minutes: 15
       - name: Flight scan
+        if: github.event_name != 'push'
         # scan.py stops itself at 35 min; the step limit is a backstop, and progress is saved every 25 searches
         timeout-minutes: 40
         continue-on-error: true
-        run: python scan.py --budget "${{ github.event_name == 'push' && '0' || github.event.inputs.budget || '150' }}"
+        run: python scan.py --budget "${{ github.event.inputs.budget || '150' }}"
       - name: Build page data
         run: python build.py
       - name: Save data back to the repo
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
