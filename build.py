@@ -183,7 +183,8 @@ def main() -> None:
             "cluster_routes": cluster_routes, "oneway": oneway,
             # per-ski-day snow for every resort (multi-mountain trips and the planning quiz)
             "day_snow": day_snow(resorts, clim, effects, {r["id"] for r in resorts}),
-            "quiz": load(DATA / "quiz.json", {}),
+            # the quiz's fare-age limit follows the scanner's re-check schedule (scan.py CONFIG["refresh"])
+            "quiz": {**load(DATA / "quiz.json", {}), "refresh": SCAN_CONFIG["refresh"]},
             "enso": enso_meta or None, "health": load(STORE / "last_scan.json", None)}
     SITE.mkdir(exist_ok=True)
     (SITE / "data.json").write_text(json.dumps(data, separators=(",", ":")))

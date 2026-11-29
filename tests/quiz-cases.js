@@ -83,6 +83,45 @@
       const r = qc.candidates(D, P({}), opts, NOW);
       a.equal(r.list.length, 1); a.equal(r.lim.stale, 1);
     }],
+    // The fare-age limit follows the scanner's re-check schedule (scan.py CONFIG["refresh"]) plus 48 h of slack.
+    // NOW is 2026-12-01 12:00Z: 2026-12-14 is 13 days out, 2027-01-11 is 41, 2027-03-01 is 90.
+    ...(() => {
+      const RQ = { quiz: Object.assign({}, QUIZ, { refresh: [[30, 2], [75, 4], [10000, 7]], stale_slack_hours: 48 }) };
+      const one = (wk, checked) => {
+        const D = mk([["wp", "CO", IKON, "DEN"]], { DEN: { [wk]: [200, "Delta", checked] } }, RQ);
+        const r = qc.candidates(D, P({}), opts, NOW);
+        return { kept: r.list.length, stale: r.lim.stale };
+      };
+      return [
+        ["Stale limit: 5-day-old fare for a trip 90 days out is kept (re-checked every 7 days)", (a) => {
+          const r = one("2027-03-01|2027-03-04", "2026-11-26T12:00Z");
+          a.equal(r.kept, 1); a.equal(r.stale, 0);
+        }],
+        ["Stale limit: 90 days out keeps a fare exactly 7 days + 48 h old, drops one a minute older", (a) => {
+          a.equal(one("2027-03-01|2027-03-04", "2026-11-22T12:00Z").kept, 1);
+          const r = one("2027-03-01|2027-03-04", "2026-11-22T11:59Z");
+          a.equal(r.kept, 0); a.equal(r.stale, 1);
+        }],
+        ["Stale limit: 41 days out keeps a 5-day-old fare, drops a 7-day-old one (re-checked every 4 days)", (a) => {
+          a.equal(one("2027-01-11|2027-01-14", "2026-11-26T12:00Z").kept, 1);
+          const r = one("2027-01-11|2027-01-14", "2026-11-24T12:00Z");
+          a.equal(r.kept, 0); a.equal(r.stale, 1);
+        }],
+        ["Stale limit: trips within 30 days keep the 96 h floor", (a) => {
+          a.equal(one("2026-12-14|2026-12-17", "2026-11-27T12:00Z").kept, 1);
+          const r = one("2026-12-14|2026-12-17", "2026-11-26T12:00Z");
+          a.equal(r.kept, 0); a.equal(r.stale, 1);
+        }],
+        ["Stale limit: never-checked fares are still left out", (a) => {
+          const r = one("2027-03-01|2027-03-04", undefined);
+          a.equal(r.kept, 0); a.equal(r.stale, 1);
+        }],
+        ["Stale limit: without a refresh schedule the flat stale_hours limit applies", (a) => {
+          a.equal(qc.staleLimit(QUIZ, 90), 96); a.equal(qc.staleLimit({}, 90), 96);
+          a.equal(qc.staleLimit(RQ.quiz, 90), 216); a.equal(qc.staleLimit(RQ.quiz, 41), 144); a.equal(qc.staleLimit(RQ.quiz, 13), 96);
+        }],
+      ];
+    })(),
     ["Airline exclusions and bag setting flow through", (a) => {
       const D = mk([["wp", "CO", IKON, "DEN"]], { DEN: { "2027-01-04|2027-01-07": [150, "Frontier", FRESH] } });
       a.equal(qc.candidates(D, P({}), { ...opts, exclude: new Set(["Frontier"]) }, NOW).list.length, 0);

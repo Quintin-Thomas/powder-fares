@@ -106,7 +106,7 @@
       L.fewerPlans,
       L.noMarquee && "None of the big-name mountains fit your dates and pass right now.",
       L.approximate && "With 4–5 trips there are too many combinations to check them all, so these are the best plans we found, not a guaranteed best.",
-      L.stale && `${L.stale} fare${L.stale > 1 ? "s" : ""} older than 4 days left out.`,
+      L.stale && `${L.stale} fare${L.stale > 1 ? "s" : ""} left out: overdue for a re-check, so the price may have changed.`,
       L.candidates < 20 && "Fares are still being collected for many routes, so options are limited. More fill in every day.",
     ].filter(Boolean);
     $("quiz").innerHTML = `<div class="quiz-results">

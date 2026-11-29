@@ -11,5 +11,7 @@
               "sun-valley", "stowe", "killington", "tremblant", "kicking-horse", "crested-butte", "taos"],
   "trip_counts": [1, 2, 4, 5],
   "spacing_days": 10,
-  "stale_hours": 96
+  "stale_hours": 96,
+  "_stale_note": "A fare is left out of plans once it is older than the scanner's re-check interval for its departure distance (scan.py CONFIG['refresh'], copied in by build.py) plus stale_slack_hours, and never sooner than stale_hours.",
+  "stale_slack_hours": 48
 }
