@@ -3,9 +3,9 @@
  "phase": "el_nino",
  "strength": "strong",
  "label": "Strong El Ni\u00f1o",
- "summary": "NOAA (12 November 2026): El Ni\u00f1o Advisory. El Ni\u00f1o continues to strengthen, with a strong-to-very strong El Ni\u00f1o likely through January-March 2027 (remaining greater than a 79% chance).",
+ "summary": "NOAA (10 December 2026): El Ni\u00f1o Advisory. A strong-to-very strong El Ni\u00f1o is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
  "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
- "updated": "12 November 2026",
+ "updated": "10 December 2026",
  "auto": true,
  "analogs": [
   1982,
